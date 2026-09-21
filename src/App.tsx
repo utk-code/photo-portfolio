@@ -177,7 +177,7 @@ function App() {
       </svg>
 
       {/* Navigation */}
-      <nav className="fixed top-0 left-0 w-full p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-[#F4F4F0] pointer-events-none">
+      <nav className="absolute top-0 left-0 w-full p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-[#F4F4F0] pointer-events-none">
         <div className="font-mono text-xs uppercase tracking-widest pointer-events-auto">Est. 2018</div>
         <MagneticButton className="pointer-events-auto">
           <div className="font-mono text-xs uppercase tracking-widest cursor-pointer hover:underline px-4 py-2">Inquire</div>
