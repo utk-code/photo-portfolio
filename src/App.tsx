@@ -288,13 +288,17 @@ function App() {
         
         <div ref={trackRef} className="flex h-screen w-[500vw]">
           
-          <div className="w-screen h-full flex flex-col justify-center px-[10vw] relative">
-            <h2 className="font-serif text-[8vw] md:text-[6vw] leading-[0.9] tracking-tighter uppercase mb-8 text-[#F4F4F0]">
-              More than<br/>just frames.
-            </h2>
-            <p className="font-sans text-lg md:text-xl max-w-lg text-neutral-400 leading-relaxed">
-              We approach every wedding as a distinct narrative. It is a cinematic progression from the quiet morning light to the chaotic euphoria of midnight.
-            </p>
+          <div className="w-screen h-full flex flex-col justify-center px-[10vw] relative archive-img-container overflow-hidden">
+            <img src={images[24]} className="archive-img-inner w-[120%] h-full object-cover absolute inset-0 opacity-40 grayscale" alt="Intro Background" />
+            
+            <div className="relative z-10">
+              <h2 className="font-serif text-[8vw] md:text-[6vw] leading-[0.9] tracking-tighter uppercase mb-8 text-[#F4F4F0]">
+                More than<br/>just frames.
+              </h2>
+              <p className="font-sans text-lg md:text-xl max-w-lg text-neutral-300 leading-relaxed">
+                We approach every wedding as a distinct narrative. It is a cinematic progression from the quiet morning light to the chaotic euphoria of midnight.
+              </p>
+            </div>
           </div>
 
           <div className="w-screen h-full flex flex-col md:flex-row items-center justify-center px-[10vw] gap-12 md:gap-[5vw]">
