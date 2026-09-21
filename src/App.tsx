@@ -411,11 +411,11 @@ function App() {
         <div className="flex flex-col items-center justify-center text-center mb-32 relative z-10">
           <div className="font-mono text-xs uppercase tracking-widest mb-12 text-neutral-400">Secure your date</div>
           
-          <div className="relative group cursor-pointer overflow-hidden px-4 pt-[2vw] -mt-[2vw] pb-[5vw] -mb-[5vw]">
-            <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
+          <div className="relative group cursor-pointer overflow-hidden px-4 -mt-[2vw] -mb-[4vw]">
+            <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 pt-[2vw] pb-[4vw] group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
               Inquire <ArrowRight className="w-[8vw] h-[8vw]" strokeWidth={1} />
             </h2>
-            <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 absolute top-full left-0 px-4 pt-[2vw] text-[#F4F4F0] group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
+            <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 pt-[2vw] pb-[4vw] absolute top-full left-0 px-4 text-[#F4F4F0] group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
               Inquire <ArrowRight className="w-[8vw] h-[8vw] -rotate-45" strokeWidth={1} />
             </h2>
           </div>
