@@ -4,7 +4,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ArrowRight, Mail } from 'lucide-react';
 import { TextReveal } from './components/TextReveal';
-import { MagneticButton } from './components/MagneticButton';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -162,26 +161,12 @@ function App() {
   return (
     <div ref={containerRef} className="min-h-screen bg-[#F4F4F0] text-[#111111] overflow-hidden selection:bg-[#111111] selection:text-[#F4F4F0]">
       
-      {/* SVG GOOEY FILTER FOR LIQUID ANIMATION */}
-      <svg className="fixed pointer-events-none invisible" width="0" height="0">
-        <defs>
-          <filter id="goo">
-            <feGaussianBlur in="SourceGraphic" stdDeviation="35" result="blur" />
-            <feColorMatrix in="blur" mode="matrix" values="
-              1 0 0 0 0  
-              0 1 0 0 0  
-              0 0 1 0 0  
-              0 0 0 60 -30" result="goo" />
-          </filter>
-        </defs>
-      </svg>
-
-      {/* Navigation */}
+      {/* Navigation - scope header to only appear in hero with absolute */}
       <nav className="absolute top-0 left-0 w-full p-6 md:p-8 flex justify-between items-center z-50 mix-blend-difference text-[#F4F4F0] pointer-events-none">
         <div className="font-mono text-xs uppercase tracking-widest pointer-events-auto">Est. 2018</div>
-        <MagneticButton className="pointer-events-auto">
+        <div className="pointer-events-auto">
           <div className="font-mono text-xs uppercase tracking-widest cursor-pointer hover:underline px-4 py-2">Inquire</div>
-        </MagneticButton>
+        </div>
       </nav>
 
       {/* HERO */}
@@ -213,65 +198,45 @@ function App() {
         </div>
       </section>
 
-      {/* APPROACH SECTION (TRUE LIQUID GOOEY ANIMATION) */}
+      {/* APPROACH SECTION (CINEMATIC VIDEO LOOP) */}
       <section 
         ref={approachRef}
-        onMouseMove={(e) => {
-          if (!approachRef.current) return;
-          const rect = approachRef.current.getBoundingClientRect();
-          const x = e.clientX - rect.left;
-          const y = e.clientY - rect.top;
-          
-          // Animate the liquid droplets with staggers to create a melting trail
-          gsap.to('.liquid-drop', {
-            x: x,
-            y: y,
-            stagger: 0.08,
-            ease: 'power3.out',
-            duration: 1.5
-          });
-        }}
-        onMouseLeave={() => {
-          gsap.to('.liquid-drop', {
-            x: '50vw',
-            y: '60vh',
-            stagger: 0.1,
-            duration: 2,
-            ease: 'power3.inOut'
-          });
-        }}
-        className="h-[120vh] w-full flex flex-col items-center justify-center relative bg-[#0a0a0a] overflow-hidden cursor-none"
+        className="h-[120vh] w-full flex flex-col items-center justify-center relative bg-[#0a0a0a] overflow-hidden"
       >
-        {/* The Liquid Gooey Layer */}
-        <div className="absolute inset-0 w-full h-full pointer-events-none" style={{ filter: 'url(#goo)' }}>
-           {/* Primary Droplet */}
-           <div className="liquid-drop absolute top-0 left-0 w-[20vw] h-[20vw] bg-[#E5D9C5] rounded-full -translate-x-1/2 -translate-y-1/2 opacity-90" />
-           {/* Secondary Droplet (Trails behind and melts in) */}
-           <div className="liquid-drop absolute top-0 left-0 w-[15vw] h-[15vw] bg-[#FFFFFF] rounded-full -translate-x-1/2 -translate-y-1/2 opacity-80" />
-           {/* Tertiary Droplet */}
-           <div className="liquid-drop absolute top-0 left-0 w-[10vw] h-[10vw] bg-[#D1D1D1] rounded-full -translate-x-1/2 -translate-y-1/2 opacity-90" />
-           {/* Tiny Tail Droplet */}
-           <div className="liquid-drop absolute top-0 left-0 w-[5vw] h-[5vw] bg-[#F4F4F0] rounded-full -translate-x-1/2 -translate-y-1/2 opacity-100" />
+        {/* Cinematic Video Background */}
+        <div className="absolute inset-0 w-full h-full z-0 opacity-40">
+          <video 
+            autoPlay 
+            loop 
+            muted 
+            playsInline 
+            className="w-full h-full object-cover grayscale"
+            poster={images[12]} // Fallback image if video is missing
+          >
+            <source src="/77929-564459462_medium.mp4" type="video/mp4" />
+          </video>
+          {/* Overlay to ensure text readability */}
+          <div className="absolute inset-0 bg-[#0a0a0a]/50 mix-blend-multiply"></div>
         </div>
 
         {/* Massive Poetic Typography */}
-        <div className="relative z-10 mix-blend-difference text-center max-w-6xl px-4 flex flex-col items-center pointer-events-none">
-          <span className="font-mono text-xs uppercase tracking-widest text-[#F4F4F0] mb-16 block">
+        <div className="relative z-10 text-center max-w-6xl px-4 flex flex-col items-center pointer-events-none drop-shadow-2xl">
+          <span className="font-mono text-xs uppercase tracking-widest text-[#F4F4F0]/70 mb-16 block">
             [ The Approach ]
           </span>
           <div className="flex flex-col items-center justify-center gap-4">
-            <div className="overflow-hidden pb-2">
-              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#F4F4F0] uppercase">
+            <div className="overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.3em] -mb-[0.3em]">
+              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#F4F4F0] uppercase drop-shadow-lg">
                 We reject the forced pose.
               </div>
             </div>
-            <div className="overflow-hidden pb-2">
-              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#999999] italic">
+            <div className="overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.3em] -mb-[0.3em]">
+              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#cccccc] italic drop-shadow-lg">
                 We hunt for the raw,
               </div>
             </div>
-            <div className="overflow-hidden pb-2">
-              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#F4F4F0] uppercase">
+            <div className="overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.3em] -mb-[0.3em]">
+              <div className="approach-line font-serif text-[6vw] leading-[0.9] tracking-tighter text-[#F4F4F0] uppercase drop-shadow-lg">
                 unscripted elegance.
               </div>
             </div>
