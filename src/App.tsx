@@ -177,7 +177,7 @@ function App() {
         {images.slice(15, 25).map((src, i) => (
           <div 
             key={i} 
-            ref={(el) => (trailRefs.current[i] = el)}
+            ref={(el) => { trailRefs.current[i] = el; }}
             className="absolute top-0 left-0 w-[40vw] md:w-[20vw] aspect-[3/4] opacity-0 pointer-events-none overflow-hidden border border-[#111111] bg-[#F4F4F0]"
             style={{ transform: 'translate(-50%, -50%)' }}
           >
@@ -396,7 +396,7 @@ function App() {
             <a href="#" className="flex items-center gap-2 p-2">Instagram</a>
             <a href="#" className="flex items-center gap-2 p-2"><Mail size={14} /> Email</a>
           </div>
-          <div>© 2026 Arthur & Co.</div>
+          <div>&copy; 2026 Arthur & Co.</div>
           <div>Design by Antigravity Studio</div>
         </div>
       </footer>
