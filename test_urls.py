@@ -1,0 +1,31 @@
+import urllib.request
+import os
+
+ids = [
+    "1519741497674-611481863552", "1511285560929-80b456fea0bc", "1606800052052-a08af7148866",
+    "1537368910025-700350fe46c7", "1519225421980-715cb0215aed", "1520854221256-17451cc331bf",
+    "1509927083803-4bd519298ac4", "1469334031218-e382a71b716b", "1515934751635-c81c6bc9a2d8",
+    "1465495976277-4387d4b0b4c6", "1522098555239-0118eb3a0058", "1513278974582-3e1b4a4fa21e",
+    "1460364157752-9265554dea1a", "1529636798458-18c63ee66073", "1505934333218-8fe9d9c24098",
+    "1541250848049-b4f71426ce08", "1511795409834-ef04bbd61622", "1524777313293-86d2ab467344",
+    "1462416949377-f91c1b0452f7", "1500516035252-4752c0e86b03", "1528628045638-c67b2d2f7823",
+    "1520338302066-1c8f18d7f4be", "1490216149458-5f937d8e622b", "1516220815196-8eb52fa5b77e",
+    "1505492477546-d4469796e625", "1501168128330-802c0fa020b7", "1501655169993-279c148e42f9",
+    "1471018320141-8f5539eb38c9", "1494883498425-46c596e709a3", "1525703816503-49293f9e9e19",
+    "1439798060589-76813426e257", "1473950156947-cc6f9a7c36a4"
+]
+
+valid_ids = []
+for photo_id in ids:
+    url = f"https://images.unsplash.com/photo-{photo_id}?w=10"
+    try:
+        req = urllib.request.Request(url, method='HEAD')
+        with urllib.request.urlopen(req) as response:
+            if response.status == 200:
+                valid_ids.append(photo_id)
+                print(f"Valid: {photo_id}")
+    except Exception as e:
+        pass
+        
+print(f"\nTotal Valid: {len(valid_ids)}")
+print(repr(valid_ids))
