@@ -397,7 +397,7 @@ function App() {
             <a href="#" className="flex items-center gap-2 p-2"><Mail size={14} /> Email</a>
           </div>
           <div>&copy; 2026 Arthur & Co.</div>
-          <div>Design by Antigravity Studio</div>
+          <div>Designed by utkcode</div>
         </div>
       </footer>
 
