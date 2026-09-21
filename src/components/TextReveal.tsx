@@ -32,7 +32,7 @@ export const TextReveal = ({ text, className = "" }: { text: string, className?:
   return (
     <div ref={ref} className={className}>
       {text.split(' ').map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden pb-4 mr-4 last:mr-0">
+        <span key={i} className="inline-block overflow-hidden pt-[0.2em] -mt-[0.2em] pb-[0.3em] -mb-[0.3em] mr-4 last:mr-0">
           <span className="reveal-word inline-block origin-bottom-left">{word}</span>
         </span>
       ))}

@@ -412,11 +412,11 @@ function App() {
           <div className="font-mono text-xs uppercase tracking-widest mb-12 text-neutral-400">Secure your date</div>
           
           <MagneticButton>
-            <div className="relative group cursor-pointer overflow-hidden p-4">
+            <div className="relative group cursor-pointer overflow-hidden px-4 pt-[2vw] -mt-[2vw] pb-[5vw] -mb-[5vw]">
               <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
                 Inquire <ArrowRight className="w-[8vw] h-[8vw]" strokeWidth={1} />
               </h2>
-              <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 absolute top-full left-0 p-4 text-[#F4F4F0] group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
+              <h2 className="font-serif text-[12vw] leading-[0.8] tracking-tighter uppercase flex items-center gap-4 absolute top-full left-0 px-4 pt-[2vw] text-[#F4F4F0] group-hover:-translate-y-full transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)]">
                 Inquire <ArrowRight className="w-[8vw] h-[8vw] -rotate-45" strokeWidth={1} />
               </h2>
             </div>
