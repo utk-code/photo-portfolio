@@ -7,8 +7,9 @@ import { TextReveal } from './components/TextReveal';
 
 gsap.registerPlugin(ScrollTrigger);
 
+const basePath = import.meta.env.BASE_URL;
 // 25 Local High-Res Editorial Images
-const images = Array.from({ length: 25 }, (_, i) => `./images/${i + 1}.jpg`);
+const images = Array.from({ length: 25 }, (_, i) => `${basePath}images/${i + 1}.jpg`);
 
 function App() {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -216,7 +217,7 @@ function App() {
             className="w-full h-full object-cover grayscale"
             poster={images[12]} // Fallback image if video is missing
           >
-            <source src="./77929-564459462_medium.mp4" type="video/mp4" />
+            <source src={`${basePath}77929-564459462_medium.mp4`} type="video/mp4" />
           </video>
           {/* Overlay to ensure text readability */}
           <div className="absolute inset-0 bg-[#0a0a0a]/50 mix-blend-multiply"></div>

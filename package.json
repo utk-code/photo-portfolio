@@ -2,6 +2,7 @@
   "name": "wedding-portfolio",
   "private": true,
   "version": "0.0.0",
+  "homepage": "https://utk-code.github.io/photo-portfolio",
   "type": "module",
   "scripts": {
     "dev": "vite",
