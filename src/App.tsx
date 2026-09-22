@@ -174,7 +174,7 @@ function App() {
 
       {/* HERO */}
       <section 
-        className="hero-section h-[100svh] w-full relative flex flex-col items-center justify-center cursor-crosshair touch-none"
+        className="hero-section h-[100svh] w-full relative flex flex-col items-center justify-center cursor-crosshair"
         onMouseMove={handleMouseMove}
         onTouchMove={handleTouchMove}
       >
