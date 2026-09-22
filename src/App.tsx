@@ -190,7 +190,10 @@ function App() {
         ))}
 
         <div className="z-20 text-center pointer-events-none w-full px-4 mix-blend-difference text-[#F4F4F0]">
-          <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest mb-6 md:mb-12">Drag cursor to reveal</div>
+          <div className="font-mono text-[10px] md:text-xs uppercase tracking-widest mb-6 md:mb-12">
+            <span className="hidden md:inline">Move cursor to reveal</span>
+            <span className="inline md:hidden">Swipe to reveal</span>
+          </div>
           <h1 className="font-serif text-[18vw] md:text-[15vw] leading-[0.8] tracking-tighter uppercase flex justify-center flex-wrap overflow-hidden w-full" style={{ perspective: '1000px' }}>
             {heroTitle.map((char, i) => (
               <span key={i} className="hero-char inline-block whitespace-pre" style={{ transformOrigin: '50% 50% -50px' }}>
